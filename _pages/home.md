@@ -184,7 +184,7 @@ hidden: true
       <div>
         <h2>Previous editions</h2>
         <p>Highlights, photos and links to the full programmes and documentation from earlier years.</p>
-        <p><a class="hpc-btn hpc-btn-white" href="{{ '/past-hpc-days/' | relative_url }}">Browse previous editions</a></p>
+        <p><a class="hpc-btn hpc-btn-white" href="{{ '/past/' | relative_url }}">Browse previous editions</a></p>
       </div>
     </div>
   </section>
