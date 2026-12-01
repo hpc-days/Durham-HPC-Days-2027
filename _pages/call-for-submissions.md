@@ -18,7 +18,7 @@ hidden: true
 {% endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/hpc-days.css' | relative_url }}">
 
-{% assign submit_url = "" %}
+{% assign submit_url = "https://docs.google.com/forms/d/e/1FAIpQLSe4NYBQMi8ChNczTRHx7e8xBWlh0SwW7P5DSiLO5fMuWj9Q8Q/viewform" %}
 {% assign contact_email = site.email %}
 
 {% capture mail_workshop %}mailto:{{ contact_email }}?subject=Durham%20HPC%20Days%202027%3A%20Workshop%20proposal{% endcapture %}
@@ -164,7 +164,7 @@ hidden: true
   <section class="hpc-section" id="tracks">
     <div class="hpc-in">
       <h2 data-reveal>Three areas within the theme</h2>
-      <p class="hpc-sub" data-reveal style="--i:1">You will select the best fit on the form, or choose “Other”. Topics are examples, not restrictions: we welcome any contribution relevant to high-performance computing (HPC), and the programme committee will place it where it fits best. Each day also has an open session, and community meetings can run throughout the week.</p>
+      <p class="hpc-sub" data-reveal style="--i:1">You will select the best fit on the form, or choose “Other”. Topics are examples, not restrictions: we welcome any contribution relevant to high-performance computing (HPC), and the programme committee will place it where it fits best.</p>
 
       <div class="cs-tracks">
         <div class="cs-track" style="--c: var(--s-talk)" data-reveal>
