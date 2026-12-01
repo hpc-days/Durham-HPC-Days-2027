@@ -30,7 +30,7 @@ hidden: true
       </nav>
       <p class="hpc-host" data-reveal style="--i:1">Call for sponsors</p>
       <h1 data-reveal style="--i:1">Sponsor Durham HPC Days 2027</h1>
-      <p class="hpc-lede" data-reveal style="--i:2">Meet the researchers, developers, system administrators and vendors working with high-performance computing. Join us in Durham for a week of keynotes, talks, tutorials and workshops.</p>
+
 
 
     </div>

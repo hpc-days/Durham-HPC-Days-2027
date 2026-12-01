@@ -14,11 +14,12 @@ hidden: true
   Page-specific styles are in the <style> block at the bottom of this file.
   submit_url: single submission form. If empty, buttons open an email to contact_email.
   Deadlines: edit the data-date / data-deadline attributes AND the visible text together.
+  Content mirrors the submission form: if the form changes, update the cards and the "What the form asks" section.
 {% endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/hpc-days.css' | relative_url }}">
 
 {% assign submit_url = "" %}
-{% assign contact_email = "" %}
+{% assign contact_email = site.email %}
 
 {% capture mail_workshop %}mailto:{{ contact_email }}?subject=Durham%20HPC%20Days%202027%3A%20Workshop%20proposal{% endcapture %}
 {% capture mail_tutorial %}mailto:{{ contact_email }}?subject=Durham%20HPC%20Days%202027%3A%20Tutorial%20proposal{% endcapture %}
@@ -43,6 +44,7 @@ hidden: true
       <p class="hpc-host" data-reveal style="--i:1">Durham HPC Days 2027 · 12 to 16 July</p>
       <h1 data-reveal style="--i:1">Call for submissions</h1>
       <p class="hpc-lede" data-reveal style="--i:2">We are seeking workshops, tutorials, talks and posters on the theme “Sustainable Computing for Science”.</p>
+  
     </div>
   </header>
 
@@ -73,7 +75,7 @@ hidden: true
           <span class="cs-tl-what">Final details due: <strong>workshops and tutorials</strong><em>Speakers, programme, requirements</em></span>
         </li>
         <li class="cs-final" data-date="2027-07-16T23:59:00">
-          <span class="cs-tl-date"><b>12–16</b> Jul 2027</span>
+          <span class="cs-tl-date"><b>12-16</b> Jul 2027</span>
           <span class="cs-tl-what">Durham HPC Days</span>
         </li>
       </ol>
@@ -84,7 +86,7 @@ hidden: true
   <section class="hpc-section hpc-alt" id="calls">
     <div class="hpc-in">
       <h2 data-reveal>Choose a format</h2>
-      <p class="hpc-sub" data-reveal style="--i:1">All contributions go through one submission form. Every abstract is a maximum of 300 words.</p>
+      <p class="hpc-sub" data-reveal style="--i:1">All contributions go through one submission form, where you select one format. Every abstract is a maximum of 300 words.</p>
 
       <div class="cs-calls">
 
@@ -99,17 +101,8 @@ hidden: true
             <h3>Workshops</h3>
             <p class="cs-meta">Half day · two 90-minute slots</p>
             <p class="cs-also"><strong>Final details by 14 May 2027:</strong> confirmed speakers, final programme and requirements.</p>
-            <p>Interactive sessions on a topic you organise, with discussion, practical activities or collaborative work. Accepted workshops can take talks from the talk call.</p>
-            <details class="cs-more">
-              <summary>What to prepare</summary>
-              <ul class="cs-list">
-                <li>Title and abstract</li>
-                <li>Provisional agenda for the two slots</li>
-                <li>Provisional speakers and contributors</li>
-                <li>One session leader</li>
-                <li>Best-fit area</li>
-              </ul>
-            </details>
+            <p>An interactive session involving participants in discussion, practical activities or collaborative work. Accepted workshops can take talks from the talk call.</p>
+            
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_workshop }}">Submit a workshop</a></p>
           </div>
         </article>
@@ -123,18 +116,10 @@ hidden: true
           </div>
           <div class="cs-body">
             <h3>Tutorials</h3>
-            <p class="cs-meta">90 or 180 minutes · lab room</p>
+            <p class="cs-meta">90 minutes or half day (3 hours, excluding breaks)</p>
             <p class="cs-also"><strong>Final details by 14 May 2027:</strong> confirmed programme, materials and requirements.</p>
-            <p>Structured, hands-on training that teaches a particular skill, technique or tool.</p>
-            <details class="cs-more">
-              <summary>What to prepare</summary>
-              <ul class="cs-list">
-                <li>Title and abstract</li>
-                <li>Level (beginner, intermediate, advanced) and prerequisites</li>
-                <li>Maximum class size and preferred duration</li>
-                <li>Software, hardware, licences or accounts participants need</li>
-              </ul>
-            </details>
+            <p>A structured, hands-on or instructional session designed to teach participants a particular skill, technique or tool.</p>
+           
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_tutorial }}">Submit a tutorial</a></p>
           </div>
         </article>
@@ -148,17 +133,9 @@ hidden: true
           </div>
           <div class="cs-body">
             <h3>Talks</h3>
-            <p class="cs-meta">25 minutes, including questions</p>
-            <p>Research, technical developments, experiences, lessons learned or new ideas. Talks join a related workshop or an open session.</p>
-            <details class="cs-more">
-              <summary>What to prepare</summary>
-              <ul class="cs-list">
-                <li>Title and abstract</li>
-                <li>Speaker and co-authors</li>
-                <li>Best-fit area</li>
-            
-              </ul>
-            </details>
+            <p class="cs-meta">25 minutes</p>
+            <p>A presentation sharing research, technical developments, experiences, lessons learned or new ideas. Talks join a related workshop or an open session.</p>
+           
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_talk }}">Submit a talk</a></p>
           </div>
         </article>
@@ -173,15 +150,8 @@ hidden: true
           <div class="cs-body">
             <h3>Posters</h3>
             <p class="cs-meta">One-to-one conversations</p>
-            <p>A relaxed way to present your work and meet people. Early-career researchers are especially welcome.</p>
-            <details class="cs-more">
-              <summary>What to prepare</summary>
-              <ul class="cs-list">
-                <li>Title and abstract</li>
-                <li>Presenter and co-authors</li>
-                <li>Best-fit area</li>
-              </ul>
-            </details>
+            <p>A poster sharing research, technical developments, experiences, lessons learned or new ideas. A relaxed way to present your work and meet people; early-career researchers are especially welcome.</p>
+           
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_poster }}">Submit a poster</a></p>
           </div>
         </article>
@@ -194,45 +164,46 @@ hidden: true
   <section class="hpc-section" id="tracks">
     <div class="hpc-in">
       <h2 data-reveal>Three areas within the theme</h2>
-      <p class="hpc-sub" data-reveal style="--i:1">You will pick the best fit when you submit. Topics are examples, not restrictions: any HPC-related contribution is welcome, and each day has an open session.</p>
+      <p class="hpc-sub" data-reveal style="--i:1">You will select the best fit on the form, or choose “Other”. Topics are examples, not restrictions: we welcome any contribution relevant to high-performance computing (HPC), and the programme committee will place it where it fits best. Each day also has an open session, and community meetings can run throughout the week.</p>
 
       <div class="cs-tracks">
         <div class="cs-track" style="--c: var(--s-talk)" data-reveal>
           <h3>Systems and software</h3>
-          <p class="cs-q">How do we build and maintain efficient, reliable and sustainable computing?</p>
-          <p class="cs-eg">GPU and node performance, energy-aware computing, performance portability, compilers, testing and CI, legacy code, research software sustainability.</p>
+          <p class="cs-q">How do we build and maintain efficient, reliable and sustainable computing systems and software?</p>
+          <p class="cs-eg">Node-level and GPU performance, energy-aware computing and cooling, performance portability, compilers, testing and continuous integration, modernising Fortran and legacy codes, research software sustainability.</p>
         </div>
         <div class="cs-track" style="--c: var(--s-tutorial); --i:1" data-reveal>
           <h3>AI and simulation</h3>
-          <p class="cs-q">How can simulation and AI be more sustainable, effective and accessible?</p>
-          <p class="cs-eg">Simulation at scale, digital twins, ML surrogates, AI for discovery, uncertainty quantification, reproducible workflows.</p>
+          <p class="cs-q">How can we make scientific computing, simulation and AI more sustainable, effective and accessible?</p>
+          <p class="cs-eg">Simulation at scale, digital twins, machine-learning surrogates and what they cost, AI for scientific discovery, reinforcement learning, uncertainty quantification, reproducible workflows.</p>
         </div>
         <div class="cs-track" style="--c: var(--s-social); --i:2" data-reveal>
           <h3>People and communities</h3>
-          <p class="cs-q">How do we sustain the people, skills and communities behind scientific computing?</p>
-          <p class="cs-eg">Knowledge exchange, EDI, RSE career paths, training, research facilitation, funding and policy, community building.</p>
+          <p class="cs-q">How do we sustain the people, skills, knowledge and communities that make scientific computing possible?</p>
+          <p class="cs-eg">Knowledge exchange, EDI, career paths for RSEs and researchers, training, research facilitation, funding and policy, building and sustaining communities.</p>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- ===== SELECTION + QUESTIONS ===== -->
   <section class="hpc-band" id="questions">
     <div class="hpc-in hpc-split">
       <div data-reveal>
         <h2>How we select</h2>
-        <p>Two programme committee members review each submission for quality, relevance, interaction, and a diverse mix of topics, perspectives and speakers. Fit with the theme helps but is not required.</p>
+        <p>Two programme committee members review each submission for quality, relevance to the event, interaction, and a diverse mix of topics, perspectives and speakers across the programme. Relevance to the theme helps, but it is not required.</p>
       </div>
       <div data-reveal style="--i:1">
-  <h2>Questions?</h2>
-  <p>Unsure which format suits your idea? Get in touch before the deadline:
-    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-  </p>
-  <p class="hpc-actions">
-    <a class="hpc-btn hpc-btn-white" href="mailto:{{ site.email }}?subject=Durham%20HPC%20Days%202027%3A%20Question%20about%20submissions">Email us</a>
-    <a class="hpc-btn hpc-btn-ghost" href="{{ '/' | relative_url }}">Back to Home</a>
-  </p>
-</div>
+        <h2>Questions?</h2>
+        <p>Unsure which format suits your idea? Get in touch before the deadline:
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+        <p class="hpc-actions">
+          <a class="hpc-btn hpc-btn-white" href="mailto:{{ site.email }}?subject=Durham%20HPC%20Days%202027%3A%20Question%20about%20submissions">Email us</a>
+          <a class="hpc-btn hpc-btn-ghost" href="{{ '/' | relative_url }}">Back to Home</a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -241,11 +212,12 @@ hidden: true
 
 <style>
 /* ===== Next-deadline banner ===== */
-.hpc .cs-next { display: inline-block; margin: 18px 0 0; padding: 10px 16px; background: rgba(255,255,255,.08); border-left: 4px solid var(--purple-light); font-size: 17px; }
+.hpc .cs-next { display: inline-block; margin: 18px 0 20px; padding: 10px 16px; background: rgba(255,255,255,.08); border-left: 4px solid var(--purple-light); font-size: 17px; }
+.hpc .cs-next[hidden] { display: none; }
 .hpc .cs-next strong { color: #fff; }
 
 /* ===== Timeline ===== */
-.cs-tl { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+.cs-tl { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
 .cs-tl li { position: relative; padding: 34px 14px 0 0; }
 .cs-tl li:before { content: ""; position: absolute; top: 8px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 3px solid var(--muted); z-index: 1; }
 .cs-tl li:after { content: ""; position: absolute; top: 14px; left: 0; right: 0; height: 4px; background: var(--line); }
@@ -268,11 +240,10 @@ hidden: true
 .cs-when-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .cs-when-day { color: var(--c); font-size: 54px; font-weight: 800; line-height: 1; }
 .cs-when-month { color: #fff; font-size: 16px; font-weight: 700; }
-.cs-tag { margin-top: 6px; padding: 2px 8px; border: 1px solid var(--c); color: var(--c); font-size: 12px; font-weight: 700; text-transform: uppercase; }
 .cs-status { margin-top: 10px; padding: 4px 10px; background: var(--c); color: var(--ink); font-size: 13px; font-weight: 800; }
 .cs-status:empty { display: none; }
 .cs-status.closed { background: #F4A3A3; }
-.cs-body { padding: 24px 26px; }
+.cs-body { padding: 24px 26px; display: flex; flex-direction: column; }
 .hpc .cs-card h3 { margin: 0 0 4px; color: var(--c); font-size: 28px; }
 .hpc .cs-meta { margin: 0 0 12px; color: var(--muted); font-size: 15px; font-weight: 700; }
 .hpc .cs-also { margin: 0 0 12px; padding: 8px 12px; background: rgba(255,255,255,.04); border-left: 4px solid var(--c); font-size: 15px; line-height: 1.45; }
@@ -283,14 +254,15 @@ hidden: true
 .hpc .cs-list { margin-top: 10px; }
 .hpc .cs-list li { position: relative; margin-bottom: 7px; padding-left: 18px; font-size: 16px; line-height: 1.5; }
 .hpc .cs-list li:before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; background: var(--c); }
-.hpc .cs-action { margin: 20px 0 0; }
+.hpc .cs-action { margin: auto 0 0; padding-top: 20px; }
 
-/* ===== Areas ===== */
+/* ===== Areas and form summary ===== */
 .cs-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .cs-track { --c: var(--purple-light); padding: 24px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); }
 .hpc .cs-track h3 { color: var(--c); font-size: 22px; }
 .hpc .cs-track .cs-q { color: #fff; font-weight: 600; }
-.hpc .cs-track .cs-eg { margin: 0; color: var(--muted); font-size: 16px; }
+.hpc .cs-track .cs-eg { margin: 0 0 10px; color: var(--muted); font-size: 16px; }
+.hpc .cs-track .cs-list { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 900px) {
   .cs-calls, .cs-tracks { grid-template-columns: 1fr; }
