@@ -101,7 +101,7 @@ hidden: true
             <h3>Workshops</h3>
             <p class="cs-meta">Half day · two 90-minute slots</p>
             <p class="cs-also"><strong>Final details by 14 May 2027:</strong> confirmed speakers, final programme and requirements.</p>
-            <p>An interactive session involving participants in discussion, practical activities or collaborative work. Accepted workshops can take talks from the talk call.</p>
+            <p>An interactive session involving participants in discussion, practical activities or collaborative work.</p>
             
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_workshop }}">Submit a workshop</a></p>
           </div>
@@ -134,7 +134,7 @@ hidden: true
           <div class="cs-body">
             <h3>Talks</h3>
             <p class="cs-meta">25 minutes</p>
-            <p>A presentation sharing research, technical developments, experiences, lessons learned or new ideas. Talks join a related workshop or an open session.</p>
+            <p>A presentation sharing research, technical developments, experiences, lessons learned or new ideas.</p>
            
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_talk }}">Submit a talk</a></p>
           </div>
@@ -150,7 +150,7 @@ hidden: true
           <div class="cs-body">
             <h3>Posters</h3>
             <p class="cs-meta">One-to-one conversations</p>
-            <p>A poster sharing research, technical developments, experiences, lessons learned or new ideas. A relaxed way to present your work and meet people; early-career researchers are especially welcome.</p>
+            <p>A poster sharing research, technical developments, experiences, lessons learned or new ideas. Early-career researchers are especially welcome.</p>
            
             <p class="cs-action"><a class="hpc-btn hpc-btn-purple" href="{{ href_poster }}">Submit a poster</a></p>
           </div>
@@ -190,10 +190,7 @@ hidden: true
   <!-- ===== SELECTION + QUESTIONS ===== -->
   <section class="hpc-band" id="questions">
     <div class="hpc-in hpc-split">
-      <div data-reveal>
-        <h2>How we select</h2>
-        <p>Two programme committee members review each submission for quality, relevance to the event, interaction, and a diverse mix of topics, perspectives and speakers across the programme. Relevance to the theme helps, but it is not required.</p>
-      </div>
+      
       <div data-reveal style="--i:1">
         <h2>Questions?</h2>
         <p>Unsure which format suits your idea? Get in touch before the deadline:
