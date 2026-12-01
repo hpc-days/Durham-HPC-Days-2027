@@ -86,10 +86,12 @@
         color: $link-color-hover;
       }
 
+      // Fixed: the current page used to be white text on a white background
       &.current,
       &.current.disabled {
         color: #fff;
-        background: #fff;
+        background: $primary-color;
+        border-color: $primary-color;
       }
 
       &.disabled {
@@ -164,7 +166,7 @@
 }
 
 /*
-     Priority plus navigation
+     Priority plus navigation (top bar)
      ========================================================================== */
 
 .greedy-nav {
@@ -190,6 +192,11 @@
       color: #C17AC8;
     }
 
+    &:focus-visible {
+      outline: 2px solid #C17AC8;
+      outline-offset: 2px;
+    }
+
     &.site-logo {
       margin-inline-start: 0;
       margin-inline-end: 0.5rem;
@@ -200,16 +207,33 @@
     }
   }
 
-  // Keep the mobile navigation toggle visible on the dark background
+  // Mobile menu button: larger tap target, always visible on the dark bar
   &__toggle {
     -ms-flex-item-align: center;
     align-self: center;
     height: $nav-toggle-height;
+    min-width: 44px;
+    padding: 0 0.75rem;
     border: 0;
     outline: none;
     color: #FFFFFF;
     background-color: transparent;
     cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #C17AC8;
+      outline-offset: -2px;
+    }
+
+    .navicon,
+    .navicon:before,
+    .navicon:after {
+      background: #FFFFFF;
+    }
+
+    &.close .navicon {
+      background: transparent;
+    }
   }
 
   .visible-links {
@@ -238,8 +262,8 @@
         position: absolute;
         inset-inline-start: 0;
         bottom: 0;
-        height: 4px;
-        background: #fff;
+        height: 3px;
+        background: #C17AC8;
         width: 100%;
         -webkit-transition: $global-transition;
         transition: $global-transition;
@@ -255,66 +279,58 @@
     }
   }
 
+  // Overflow dropdown. Fixed: it used to be a white panel with white links,
+  // so the whole menu looked blank when opened.
   .hidden-links {
     position: absolute;
     top: 100%;
     inset-inline-end: 0;
-    margin-top: 15px;
-    padding: 5px;
-    border: 1px solid $border-color;
-    border-radius: $border-radius;
-    background: $background-color;
-    -webkit-box-shadow: 0 2px 4px 0 rgba(#000, 0.16),
-      0 2px 10px 0 rgba(#000, 0.12);
-    box-shadow: 0 2px 4px 0 rgba(#000, 0.16), 0 2px 10px 0 rgba(#000, 0.12);
+    z-index: 30;
+    min-width: 220px;
+    margin-top: 0;
+    padding: 6px 0;
+    background: #1E1927;
+    border: 0;
+    border-top: 3px solid #C17AC8;
+    border-radius: 0 0 $border-radius $border-radius;
+    -webkit-box-shadow: 0 12px 28px rgba(#000, 0.45);
+    box-shadow: 0 12px 28px rgba(#000, 0.45);
 
     &.hidden {
       display: none;
     }
 
-    a {
-      margin: 0;
-      padding: 10px 20px;
-      font-size: $type-size-5;
-
-      &:hover {
-        color: $masthead-link-color-hover;
-        background: $navicon-link-color-hover;
-      }
+    // Phone: full-width panel under the bar
+    @include breakpoint(max-width $large - 1px) {
+      inset-inline-start: 0;
+      width: 100%;
     }
 
-    &::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      inset-inline-end: 10px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 10px 10px;
-      border-color: $border-color transparent;
-      display: block;
-      z-index: 0;
-    }
-
+    // No arrow: it doesn't suit a flat panel
+    &::before,
     &::after {
-      content: "";
-      position: absolute;
-      top: -10px;
-      inset-inline-end: 10px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 10px 10px;
-      border-color: $background-color transparent;
-      display: block;
-      z-index: 1;
+      display: none;
     }
 
     li {
       display: block;
-      border-bottom: 1px solid $border-color;
+      border-bottom: 1px solid rgba(#fff, 0.08);
 
       &:last-child {
         border-bottom: none;
+      }
+    }
+
+    a {
+      margin: 0;
+      padding: 14px 22px;
+      font-size: $type-size-5;
+      color: #FFFFFF;
+
+      &:hover,
+      &:focus-visible {
+        color: #FFFFFF;
+        background: rgba(#C17AC8, 0.2);
       }
     }
   }
@@ -331,7 +347,7 @@
 }
 
 /*
-     Navigation list
+     Navigation list (sidebar menu)
      ========================================================================== */
 
 .nav__list {

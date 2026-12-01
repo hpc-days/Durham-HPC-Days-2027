@@ -44,7 +44,7 @@ hidden: true
 
       <p class="hpc-actions" data-reveal style="--i:4">
         <a class="hpc-btn hpc-btn-white" href="{{ '/call-for-submissions/' | relative_url }}">Submit a contribution</a>
-        <a class="hpc-btn hpc-btn-ghost" href="{{ '/past-hpc-days/' | relative_url }}">View previous editions</a>
+        <a class="hpc-btn hpc-btn-ghost" href="{{ '/past/' | relative_url }}">View previous editions</a>
         <a class="hpc-btn hpc-btn-ghost" href="{{ '/sponsors/' | relative_url }}">Become a sponsor</a>
       </p>
     </div>
@@ -56,7 +56,6 @@ hidden: true
       <div>
         <h2>Call for contributions</h2>
         <p>We are looking for workshops, tutorials, talks and posters. Everything goes through one submission form, where you choose your format and the area that fits best. Abstracts are limited to 300 words.</p>
-        <p>Two members of the programme committee review each submission. Fit with the theme helps, but it isn’t required.</p>
         <p><a class="hpc-btn hpc-btn-white" href="{{ '/call-for-submissions/' | relative_url }}">Read the call</a></p>
       </div>
       <div>
