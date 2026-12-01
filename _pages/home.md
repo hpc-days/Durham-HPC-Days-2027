@@ -44,7 +44,7 @@ hidden: true
 
       <p class="hpc-actions" data-reveal style="--i:4">
         <a class="hpc-btn hpc-btn-white" href="{{ '/call-for-submissions/' | relative_url }}">Submit a contribution</a>
-        <a class="hpc-btn hpc-btn-ghost" href="{{ '/past-hpc-days/' | relative_url }}">View previous editions</a>
+        <a class="hpc-btn hpc-btn-ghost" href="{{ '/past/' | relative_url }}">View previous editions</a>
         <a class="hpc-btn hpc-btn-ghost" href="{{ '/sponsors/' | relative_url }}">Become a sponsor</a>
       </p>
     </div>
